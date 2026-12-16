@@ -1,6 +1,6 @@
 package dev.crossvas.lookingatplugin.mods.jade.info;
 
-import dev.crossvas.lookingatplugin.mods.jade.JadeRefs;
+import dev.crossvas.lookingatplugin.mods.jade.LookingAtJadePlugin;
 import ic2.api.crops.ICrop;
 import ic2.api.crops.ICropRegistry;
 import ic2.api.crops.ICropTile;
@@ -84,6 +84,6 @@ public class CropIconProvider implements IBlockComponentProvider, IServerDataPro
 
     @Override
     public ResourceLocation getUid() {
-        return JadeRefs.INFO_RENDERER;
+        return LookingAtJadePlugin.INFO_RENDERER;
     }
 }

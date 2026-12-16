@@ -104,15 +104,24 @@ repositories {
 
     maven { url "https://maven.shedaniel.me" }
     maven { url "https://maven.architectury.dev" }
+
+    maven{
+        url "https://maven-staging.bai.lol"
+    }
+    maven{
+        url "https://maven2.bai.lol"
+    }
 }
 
 dependencies {
     minecraft 'net.minecraftforge:forge:1.19.2-43.3.0'
 
-    implementation fg.deobf("curse.maven:ic2-classic-242942:5137503")
+    implementation fg.deobf("curse.maven:ic2-classic-242942:9532480")
     implementation fg.deobf("curse.maven:jade-324717:4914105")
-    runtimeOnly fg.deobf("curse.maven:badpackets-615134:4784364")
-    implementation fg.deobf("curse.maven:wthit-forge-455982:5151023")
+    implementation fg.deobf("curse.maven:wthit-forge-455982:10094362")
+    implementation fg.deobf("curse.maven:badpackets-615134:4784364")
+
+    runtimeOnly fg.deobf("curse.maven:mekanism-268560:4644795")
 
     implementation fg.deobf("curse.maven:the-one-probe-245211:3965693")
     implementation fg.deobf("me.shedaniel.cloth:cloth-config-forge:8.3.103")
@@ -120,6 +129,9 @@ dependencies {
 
     runtimeOnly fg.deobf("me.shedaniel:RoughlyEnoughItems-forge:9.1.663")
     runtimeOnly fg.deobf("curse.maven:rei-addons-ic2classic-947865:5035657")
+    runtimeOnly fg.deobf("curse.maven:carbon-config-898104:10066186")
+
+//    implementation fileTree(include: ['*.jar'], dir: 'libs')
 }
 
 // Example for how to get properties into the manifest for reading at runtime.

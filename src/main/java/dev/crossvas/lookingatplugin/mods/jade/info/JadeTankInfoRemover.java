@@ -1,27 +1,23 @@
 package dev.crossvas.lookingatplugin.mods.jade.info;
 
-import dev.crossvas.lookingatplugin.LookingAtCommon;
+import dev.crossvas.lookingatplugin.TagRefs;
 import dev.crossvas.lookingatplugin.mods.jade.LookingAtJadePlugin;
+import ic2.core.inventory.filter.SpecialFilters;
+import ic2.core.utils.helpers.StackUtil;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.Block;
-import snownee.jade.api.BlockAccessor;
-import snownee.jade.api.IBlockComponentProvider;
-import snownee.jade.api.ITooltip;
-import snownee.jade.api.TooltipPosition;
+import snownee.jade.api.*;
 import snownee.jade.api.config.IPluginConfig;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public enum JadeTankInfoRemover implements IBlockComponentProvider {
     INSTANCE;
 
-    public static final ResourceLocation FORGE_FLUID = new ResourceLocation("fluid");
-
     @Override
     public void appendTooltip(ITooltip iTooltip, BlockAccessor blockAccessor, IPluginConfig iPluginConfig) {
-        if (LookingAtCommon.TANK_REMOVAL.contains(blockAccessor.getBlock())) {
-            iTooltip.remove(FORGE_FLUID);
+        if (StackUtil.hasHotbarItems(blockAccessor.getPlayer(), SpecialFilters.EU_READER) || blockAccessor.getPlayer().isCreative()) {
+            if (blockAccessor.getServerData().contains(TagRefs.TAG_TANKS)) {
+                iTooltip.remove(Identifiers.UNIVERSAL_FLUID_STORAGE);
+                iTooltip.remove(Identifiers.UNIVERSAL_FLUID_STORAGE_DETAILED);
+            }
         }
     }
 
