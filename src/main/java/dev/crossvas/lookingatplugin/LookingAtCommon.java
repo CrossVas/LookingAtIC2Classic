@@ -1,5 +1,6 @@
 package dev.crossvas.lookingatplugin;
 
+import dev.crossvas.lookingatplugin.providers.AdjustableTransformerInfo;
 import dev.crossvas.lookingatplugin.utils.CommonHelper;
 import dev.crossvas.lookingatplugin.utils.interfaces.IInfoProvider;
 import ic2.core.IC2;
@@ -25,7 +26,7 @@ public final class LookingAtCommon {
         }
 
         registerProviders(
-
+                AdjustableTransformerInfo.THIS
         );
         initialized = true;
     }

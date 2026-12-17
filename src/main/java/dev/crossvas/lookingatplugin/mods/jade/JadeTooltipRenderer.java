@@ -1,5 +1,6 @@
 package dev.crossvas.lookingatplugin.mods.jade;
 
+import com.google.gson.JsonObject;
 import dev.crossvas.lookingatplugin.LookingAtCommon;
 import dev.crossvas.lookingatplugin.TagRefs;
 import dev.crossvas.lookingatplugin.elements.*;
@@ -27,6 +28,7 @@ import snownee.jade.api.ui.*;
 import snownee.jade.impl.ui.ProgressStyle;
 
 import java.util.List;
+import java.util.Locale;
 
 import static dev.crossvas.lookingatplugin.TagRefs.*;
 
@@ -38,11 +40,10 @@ public class JadeTooltipRenderer implements IBlockComponentProvider, IServerData
     public void appendTooltip(ITooltip iTooltip, BlockAccessor blockAccessor, IPluginConfig iPluginConfig) {
         append(iTooltip, blockAccessor, iPluginConfig);
     }
-    // items should have translation of new Vec2(0, -5)
     private void append(ITooltip tooltip, Accessor<?> accessor, IPluginConfig config) {
-        boolean forceTOPStyle = config.get(LookingAtJadePlugin.TOP_STYLE);
+        boolean whiteText = config.get(TagRefs.WHITE_TEXT);
         boolean showIC2Tanks = config.get(LookingAtJadePlugin.TANK_RENDER);
-        TextFormatter defaultFormat = forceTOPStyle ? TextFormatter.WHITE : TextFormatter.GRAY;
+        TextFormatter defaultFormat = whiteText ? TextFormatter.WHITE : TextFormatter.GRAY;
         CompoundTag serverData = accessor.getServerData();
         IElementHelper helper = tooltip.getElementHelper();
         if (serverData.contains(TagRefs.TAG_DATA, Tag.TAG_LIST)) {
@@ -63,7 +64,7 @@ public class JadeTooltipRenderer implements IBlockComponentProvider, IServerData
                     CompoundTag elementTag = serverTag.getCompound(TAG_TEXT);
                     CommonTextElement textElement = CommonTextElement.load(elementTag);
                     boolean centered = textElement.isCentered();
-                    IElement jadeElement = new SpecialTextElement(textElement.getText()).centered(centered);
+                    IElement jadeElement = new SpecialTextElement(format(textElement.getText(), defaultFormat)).centered(centered);
                     addElement(tooltip, jadeElement, elementTag);
                 }
                 //bar
@@ -73,8 +74,8 @@ public class JadeTooltipRenderer implements IBlockComponentProvider, IServerData
                     int color = barElement.getColor();
                     int current = barElement.getCurrent();
                     int max = barElement.getMax();
-                    BoxStyle boxStyle = forceTOPStyle ? new CustomBoxStyle(ColorUtils.doubleDarker(color)) : BoxStyle.DEFAULT;
-                    IProgressStyle progressStyle = forceTOPStyle ? new CustomProgressStyle().color(color, ColorUtils.darker(color)) : new ProgressStyle().color(color, ColorUtils.darker(color));
+                    BoxStyle boxStyle = whiteText ? new CustomBoxStyle(ColorUtils.doubleDarker(color)) : BoxStyle.DEFAULT;
+                    IProgressStyle progressStyle = whiteText ? new CustomProgressStyle().color(color, ColorUtils.darker(color)) : new ProgressStyle().color(color, ColorUtils.darker(color));
                     Component label = barElement.getText();
                     IElement jadeElement = helper.progress(progressRatio(current, max), label, progressStyle, boxStyle, true);
                     addElement(tooltip, jadeElement, elementTag);
@@ -96,7 +97,7 @@ public class JadeTooltipRenderer implements IBlockComponentProvider, IServerData
                     int max = fluidElement.getMax();
                     boolean ignoreCapacity = fluidElement.ignoreCapacity();
                     if (fluidAmount > 0) {
-                        if (forceTOPStyle) {
+                        if (whiteText) {
                             Component fluidComp = ignoreCapacity ? defaultFormat.component(fluid.getDisplayName()) :
                                     defaultFormat.translate("ic2.barrel.info.fluid", fluid.getDisplayName(), Formatter.formatNumber(fluidAmount, String.valueOf(fluidAmount).length() - 1), Formatter.formatNumber(max, String.valueOf(max).length() - 1));
                             IProgressStyle progressStyle = helper.progressStyle().overlay(helper.fluid(fluid));
@@ -126,7 +127,7 @@ public class JadeTooltipRenderer implements IBlockComponentProvider, IServerData
                     CommonBoxElement boxElement = CommonBoxElement.load(elementTag);
                     List<ItemStack> gridStacks = boxElement.getGridStacks();
                     int size = boxElement.getSize();
-                    CustomBoxElement box = new CustomBoxElement(forceTOPStyle ? new CustomBoxStyle() : BoxStyle.DEFAULT, gridStacks, size);
+                    CustomBoxElement box = new CustomBoxElement(whiteText ? new CustomBoxStyle() : BoxStyle.DEFAULT, gridStacks, size);
                     tooltip.add(box);
                 }
             }
@@ -149,6 +150,21 @@ public class JadeTooltipRenderer implements IBlockComponentProvider, IServerData
         if (append) {
             iTooltip.append(jadeElement);
         }
+    }
+
+    public Component format(Component component, TextFormatter defaultFormatting) {
+        TextFormatter formatting = defaultFormatting;
+        JsonObject json = Component.Serializer.toJsonTree(component).getAsJsonObject();
+        if (json.has("color")) {
+            String color = json.get("color").getAsString();
+            if (!color.isEmpty()) {
+                TextFormatter existing = TextFormatter.valueOf(color.toUpperCase(Locale.ROOT));
+                if (existing != TextFormatter.WHITE) { // every other formatting color
+                    formatting = existing;
+                }
+            }
+        }
+        return formatting.component(component);
     }
 
     @Override

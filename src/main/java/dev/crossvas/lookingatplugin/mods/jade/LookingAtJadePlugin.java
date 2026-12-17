@@ -24,14 +24,13 @@ import snownee.jade.api.*;
 public class LookingAtJadePlugin implements IWailaPlugin {
 
     public static final ResourceLocation TANK_RENDER = LookingAt.rl("remove_renders_fluid");
-    public static final ResourceLocation TOP_STYLE = LookingAt.rl("force_top_style");
 
     public static final ResourceLocation INFO_RENDERER = LookingAt.rl("renderer");
     public static final ResourceLocation WRENCHABLE = LookingAt.rl("wrenchable_info");
 
     @Override
     public void registerClient(IWailaClientRegistration r) {
-        r.addConfig(TOP_STYLE, true);
+        r.addConfig(TagRefs.WHITE_TEXT, true);
         r.addConfig(TANK_RENDER, true);
         r.registerBlockComponent(new CropIconProvider(), CropBlock.class);
         r.registerBlockIcon(new CropIconProvider(), CropBlock.class);

@@ -8,7 +8,8 @@
   "config.jade.plugin_lookingatic2c.remove_modid": "Remove Mod Name",
   "config.jade.plugin_lookingatic2c.relocate_modid": "Relocate Mod Name",
   "config.jade.plugin_lookingatic2c.renderer": "Tooltip Renderer",
-  "config.jade.plugin_lookingatic2c.force_top_style": "Force TOP Style",
+  "config.jade.plugin_lookingatic2c.white_text": "Force White Text",
+  "config.jade.plugin_lookingatic2c": "IC2Classic",
 
   "ic2.probe.wrenchable.drop_chance.info": "%s%% Drop Chance",
   "ic2.probe.wrenchable.info": "Wrenchable Block",
@@ -49,6 +50,10 @@
   "waila.info.crop.humidity": "Humidity",
   "waila.info.crop.env": "Env. Quality",
   "waila.info.crop.light": "Light Level",
+  "config.waila.plugin_lookingatic2c": "IC2Classic",
+  "config.waila.plugin_lookingatic2c.white_text": "Force White Text",
+  "config.waila.plugin_lookingatic2c.remove_modid": "Remove Mod Name",
+  "config.waila.plugin_lookingatic2c.relocate_modid": "Relocate Mod Name",
 
   "ic2.probe.wrenchable.optional.info": "(Wrench is optional)",
 

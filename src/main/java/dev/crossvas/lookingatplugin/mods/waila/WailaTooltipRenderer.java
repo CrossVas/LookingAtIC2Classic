@@ -1,13 +1,16 @@
 package dev.crossvas.lookingatplugin.mods.waila;
 
+import com.google.gson.JsonObject;
 import dev.crossvas.lookingatplugin.LookingAtCommon;
 import dev.crossvas.lookingatplugin.TagRefs;
 import dev.crossvas.lookingatplugin.elements.*;
+import dev.crossvas.lookingatplugin.mods.jade.LookingAtJadePlugin;
 import dev.crossvas.lookingatplugin.mods.waila.internal.CustomBoxComponent;
 import dev.crossvas.lookingatplugin.mods.waila.internal.ItemStackComponent;
 import dev.crossvas.lookingatplugin.utils.Formatter;
 import dev.crossvas.lookingatplugin.mods.waila.internal.CustomBarComponent;
 import dev.crossvas.lookingatplugin.utils.CommonHelper;
+import dev.crossvas.lookingatplugin.utils.TextFormatter;
 import mcp.mobius.waila.api.*;
 import mcp.mobius.waila.api.component.*;
 import net.minecraft.ChatFormatting;
@@ -27,6 +30,7 @@ import net.minecraftforge.fluids.FluidStack;
 
 import java.text.DecimalFormat;
 import java.util.List;
+import java.util.Locale;
 import java.util.Objects;
 import java.util.function.Function;
 
@@ -36,10 +40,12 @@ public class WailaTooltipRenderer implements IBlockComponentProvider, IDataProvi
 
     @Override
     public void appendBody(ITooltip tooltip, IBlockAccessor accessor, IPluginConfig config) {
-        append(tooltip, accessor);
+        append(tooltip, accessor, config);
     }
 
-    private void append(ITooltip tooltip, IBlockAccessor accessor) {
+    private void append(ITooltip tooltip, IBlockAccessor accessor, IPluginConfig config) {
+        boolean whiteText = config.getBoolean(TagRefs.WHITE_TEXT);
+        TextFormatter defaultFormat = whiteText ? TextFormatter.WHITE : TextFormatter.GRAY;
         CompoundTag serverData = accessor.getData().raw();
         if (serverData.contains(TagRefs.TAG_DATA, Tag.TAG_LIST)) {
             ListTag list = serverData.getList(TagRefs.TAG_DATA, Tag.TAG_COMPOUND);
@@ -59,7 +65,7 @@ public class WailaTooltipRenderer implements IBlockComponentProvider, IDataProvi
                     CompoundTag elementTag = serverTag.getCompound(TAG_TEXT);
                     CommonTextElement textElement = CommonTextElement.load(elementTag);
                     boolean centered = textElement.isCentered();
-                    ITooltipComponent text = new WrappedComponent(textElement.getText());
+                    ITooltipComponent text = new WrappedComponent(format(textElement.getText(), defaultFormat));
                     if (centered) {
                         tooltip.addLine().with(GrowingComponent.INSTANCE).with(text).with(GrowingComponent.INSTANCE);
                     } else {
@@ -135,6 +141,21 @@ public class WailaTooltipRenderer implements IBlockComponentProvider, IDataProvi
         if (append) {
             iTooltip.getLine(iTooltip.getLineCount() - 1).with(wailaComponent);
         }
+    }
+
+    public Component format(Component component, TextFormatter defaultFormatting) {
+        TextFormatter formatting = defaultFormatting;
+        JsonObject json = Component.Serializer.toJsonTree(component).getAsJsonObject();
+        if (json.has("color")) {
+            String color = json.get("color").getAsString();
+            if (!color.isEmpty()) {
+                TextFormatter existing = TextFormatter.valueOf(color.toUpperCase(Locale.ROOT));
+                if (existing != TextFormatter.WHITE) { // every other formatting color
+                    formatting = existing;
+                }
+            }
+        }
+        return formatting.component(component);
     }
 
     @Override

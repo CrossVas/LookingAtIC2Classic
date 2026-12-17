@@ -1,5 +1,6 @@
 package dev.crossvas.lookingatplugin.mods.waila;
 
+import dev.crossvas.lookingatplugin.TagRefs;
 import dev.crossvas.lookingatplugin.mods.waila.info.*;
 import ic2.core.block.base.features.multiblock.IStructureListener;
 import ic2.core.block.crops.CropBlock;
@@ -13,10 +14,15 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.jetbrains.annotations.Nullable;
 
+@SuppressWarnings("all")
 public class LookingAtWailaPlugin implements IWailaPlugin {
 
     @Override
     public void register(IRegistrar registry) {
+        registry.addConfig(TagRefs.WHITE_TEXT, true);
+        registry.addConfig(ModNameRender.RELOCATE, true);
+        registry.addConfig(ModNameRender.REMOVER, true);
+        registry.head(WailaNameNormalizer.THIS, Block.class, 901);
         registry.addBlockData(new CropIconProvider(), CropTileEntity.class);
         registry.addComponent(new CropIconProvider(), TooltipPosition.BODY, CropBlock.class);
         registry.addIcon(new CropIconProvider(), CropBlock.class);
@@ -43,5 +49,8 @@ public class LookingAtWailaPlugin implements IWailaPlugin {
                 return null;
             }
         }, Block.class);
+
+        registry.addComponent(ModNameRender.MOD_NAME_RELOCATOR, TooltipPosition.HEAD, Block.class);
+        registry.addComponent(ModNameRender.MOD_NAME_REMOVER, TooltipPosition.TAIL, Block.class);
     }
 }

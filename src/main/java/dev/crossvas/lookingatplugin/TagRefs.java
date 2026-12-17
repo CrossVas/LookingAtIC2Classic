@@ -1,5 +1,7 @@
 package dev.crossvas.lookingatplugin;
 
+import net.minecraft.resources.ResourceLocation;
+
 public class TagRefs {
 
     public static final String TAG_DATA = "data";
@@ -12,4 +14,7 @@ public class TagRefs {
     public static final String TAG_BAR = "bar";
     public static final String TAG_PADDING = "padding";
     public static final String TAG_BOX = "box";
+
+    // common config
+    public static final ResourceLocation WHITE_TEXT = LookingAt.rl("white_text");
 }
